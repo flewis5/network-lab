@@ -1,0 +1,53 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  engine:
+    name: Engine tests and build check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Engine tests (missions, case studies, repairs, guide checks)
+        run: npm test
+      - name: The built app and the docs match the source
+        run: npm run check
+
+  browser:
+    name: Browser tests
+    needs: engine
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Install Playwright and Chromium
+        run: |
+          python -m pip install -r test/requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Run the browser suites
+        env:
+          CHROME_PATH: ''
+          PYTHON: python
+        run: npm run test:ui
+      - name: Keep the test screenshots if something failed
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: browser-test-screenshots
+          path: test/shots/
+          retention-days: 7

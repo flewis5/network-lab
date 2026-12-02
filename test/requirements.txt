@@ -1,0 +1,2 @@
+# Browser tests (npm run test:ui) and README screenshots (npm run screenshots)
+playwright>=1.45

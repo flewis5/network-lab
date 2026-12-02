@@ -1,0 +1,7 @@
+# Keep line endings as LF on every computer, so "npm run check" gives the same answer on Windows, macOS and Linux.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.ico binary
+*.zip binary

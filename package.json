@@ -1,0 +1,29 @@
+{
+  "name": "network-lab",
+  "version": "2.1.1",
+  "private": true,
+  "description": "8/24 Elite Network Lab: a browser-based network design simulator, beginner's guide and training programme for small and large business networks.",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Pitch & Create Limited, trading as 8/24 Elite IT Services",
+  "keywords": [
+    "networking",
+    "network-design",
+    "simulator",
+    "training",
+    "vlan",
+    "firewall",
+    "msp",
+    "cyber-security"
+  ],
+  "scripts": {
+    "build": "node scripts/build.js",
+    "check": "node scripts/build.js --check",
+    "test": "node test/engine.test.js",
+    "test:ui": "node scripts/build.js && node scripts/run-ui-tests.js",
+    "start": "node scripts/serve.js",
+    "screenshots": "node scripts/build.js && python3 scripts/screenshots.py"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

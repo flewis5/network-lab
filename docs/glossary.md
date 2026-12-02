@@ -1,0 +1,89 @@
+# Jargon buster
+
+Plain-English meanings of the networking words used in the lab.
+
+- **169.254 address (APIPA):** An address a device gives itself when no DHCP server answers. It usually points to a VLAN, cable or DHCP problem.
+- **Access point (AP):** A device that provides Wi-Fi and connects wireless devices to the wired network.
+- **Access port:** A switch port that carries one VLAN, untagged, to one device.
+- **ACL (access control list):** Simple allow or deny entries on a switch or router, checked in order.
+- **ARP:** Address Resolution Protocol: how a device finds the MAC address that belongs to an IP address on its own network.
+- **Asset inventory:** A list of every device, who owns it and who supports it. You cannot protect what you do not know about.
+- **Bridge or modem mode:** A setting on the ISP router that turns off its routing and firewall, so your own firewall gets the public address.
+- **Broadcast:** A message sent to every device on the local network or VLAN. A broadcast domain is the set of devices that hear each other's broadcasts.
+- **Captive portal:** A sign-in or terms page shown before guests get Internet access.
+- **Change control:** A simple routine: every change has a reason, an approval, a rollback plan and updated documentation.
+- **CIDR notation (/24):** The number after the slash sets the size of the range. Smaller numbers mean bigger ranges: a /24 has 254 usable addresses, a /23 has 510.
+- **Client isolation:** Stops devices on the same Wi-Fi network from talking to each other. Essential on guest networks.
+- **Default deny:** Anything not explicitly allowed is blocked. The safe starting point for traffic between VLANs.
+- **Default gateway:** The address a device sends traffic to when the destination is not on its own network. Usually .1 on the VLAN.
+- **Default password:** The password a device ships with. Change it at install, every time.
+- **DHCP:** The service that gives each device an IP address automatically when it joins.
+- **DHCP reservation:** DHCP always gives one particular device the same address, so printers and servers stay put without static settings.
+- **DMZ:** A separate network for servers the public can reach, such as a web portal, kept away from internal networks.
+- **DNS:** The Domain Name System, which turns names such as www.example.com into IP addresses.
+- **DNS filtering:** Blocks lookups of known malicious, phishing or unsuitable websites before a connection is even made.
+- **Double NAT:** Two routers in a row both translating addresses. Browsing works, but VPNs, phones and port forwards often break.
+- **Dual WAN:** Two Internet lines. If the main line fails, traffic moves to the backup automatically.
+- **Dynamic routing (OSPF and BGP):** Routers sharing routes automatically. OSPF is common inside organisations; BGP connects networks across the Internet.
+- **Enterprise sign-in (802.1X, RADIUS):** Each person or device signs in with its own account, checked by a RADIUS server, instead of a shared password.
+- **Evil twin:** A fake access point broadcasting a real network name to trick people into connecting.
+- **Failover:** Moving traffic to a backup path automatically when the main one fails.
+- **Firewall or gateway:** The device between your network and the Internet that allows or blocks traffic by rules. In small sites it also routes between VLANs.
+- **Firewall rule:** An instruction such as "allow Staff to File server on SMB". Rules are read from the top and the first match wins.
+- **Firmware:** The software inside network kit. It needs updating just like Windows or macOS.
+- **IoT (Internet of Things):** Smart devices such as TVs, speakers, sensors and door controllers. Useful, often poorly secured, so they get their own VLAN.
+- **IP address:** The address that gets a packet to the right device across networks, such as 10.1.20.15 (IPv4) or 2001:db8::25 (IPv6).
+- **IPS (intrusion prevention):** Looks inside traffic for known attacks and blocks them. In detect mode it only raises an alert.
+- **IPv6:** The newer Internet addressing system, with 128-bit addresses such as 2001:db8::25. It usually runs alongside IPv4.
+- **ISP (Internet service provider):** The company that supplies your Internet line.
+- **LAN (local area network):** The network inside a building: the cables, switches and Wi-Fi that connect your devices to each other.
+- **Latency, jitter and bandwidth:** Latency is how long data takes to arrive, jitter is how much that varies, and bandwidth is how much can be sent each second.
+- **Lateral movement:** An attacker moving from the first device they compromise to others inside the network.
+- **Layer 3 switch:** A switch that can also route between VLANs. Faster for heavy internal traffic, but it bypasses the firewall unless you add ACLs.
+- **Least privilege:** Give each person, device and network only the access it needs, and nothing more.
+- **Link aggregation (LACP):** Bundling several cables between two devices into one logical link for more bandwidth and resilience.
+- **MAC address:** The hardware address of a network interface, such as 3C:22:FB:1A:09:7E. Switches use it to deliver frames on the local network.
+- **Management VLAN:** A separate network used only to manage the firewall, switches and access points.
+- **MFA (multi-factor authentication):** Signing in with a password plus something you have, such as an app or a security key. It stops most stolen-password attacks.
+- **Monitoring:** Watching devices and lines and raising an alert when something fails or looks wrong.
+- **NAT (network address translation):** The firewall swaps your private 10.x addresses for its single public address on the way out, and swaps them back for the replies.
+- **Native VLAN:** The one VLAN on a trunk that travels without a tag. Use the Management VLAN or an unused VLAN, never a user VLAN.
+- **NGFW (next-generation firewall):** A firewall that also inspects applications and content, with intrusion prevention, web filtering and malware scanning.
+- **ONT or ISP router:** The box where the Internet line arrives. With full fibre (FTTP) it is an optical network terminal, often with a router from the ISP.
+- **OSI model:** A seven-layer way of describing how networks work, from cables (layer 1) up to applications (layer 7). Engineers use it to say where a problem is.
+- **OT (operational technology):** Machines and the systems that control them: PLCs, HMIs, robots and building management systems.
+- **Packet:** A small chunk of data with addresses on the front. Files, web pages and calls are split into packets to cross a network.
+- **Packet trace:** Following one connection hop by hop to see which device, VLAN and rule allowed or blocked it.
+- **Patching:** Installing vendor updates that fix security holes. Cyber Essentials expects high and critical fixes within 14 days.
+- **PCI DSS:** The card industry's security standard. Keeping payment devices on their own network reduces how much of the network it covers.
+- **Penetration test:** An authorised, simulated attack that proves whether controls such as segmentation really work.
+- **PoE and PoE+:** Power over Ethernet: the switch powers phones, cameras and access points through the network cable. PoE+ (802.3at) gives up to 25.5 W at the device.
+- **Port (service):** A number that identifies a service: 443 for HTTPS, 445 for file sharing (SMB), 3389 for Remote Desktop.
+- **Private IP ranges:** 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16: addresses for use inside organisations, which are not routed on the Internet (RFC 1918).
+- **Public IP address:** The Internet-facing address your provider gives you. Every device inside shares it through NAT.
+- **QoS (quality of service):** Marking and prioritising traffic such as voice so it goes first when links are busy.
+- **Remote access VPN:** An encrypted tunnel from a laptop to the office. Always protect it with MFA.
+- **RMM:** Remote monitoring and management software, such as NinjaOne, that MSPs use to monitor, patch and support devices.
+- **Route:** An instruction telling a router where to send traffic for a destination network.
+- **SASE:** Secure access service edge: networking and security delivered from the cloud, so people are protected wherever they work.
+- **SD-WAN:** Centrally managed site links that choose the best Internet line for each application and build VPN tunnels automatically.
+- **Shadowed rule:** A rule that can never match, because a broader rule above it catches the traffic first.
+- **Single point of failure:** One device or line that takes services down when it fails.
+- **Site-to-site VPN:** A permanent encrypted tunnel between two offices' firewalls.
+- **SNMP:** A protocol for monitoring network kit. Use SNMPv3: older versions send their password (the community string) in clear text.
+- **Spanning Tree (STP):** A switch protocol that finds loops between switches and blocks the extra links, preventing broadcast storms.
+- **SSID:** The Wi-Fi network name. Each SSID maps to one VLAN.
+- **Stateful firewall:** Remembers the connections it allowed out, so the replies come back in without an extra rule.
+- **Static route:** A route you add by hand, such as "send 10.2.0.0/16 through the VPN tunnel to Ripon".
+- **Subnet:** A range of IP addresses for one network, such as 10.1.20.0/24, which runs from 10.1.20.1 to 10.1.20.254.
+- **Switch:** Connects wired devices together and keeps VLANs apart.
+- **TCP:** A transport protocol that sets up a connection and makes sure every byte arrives, in order. Used by the web, email and file sharing.
+- **TLS and certificates:** The encryption behind HTTPS. A certificate proves that a server is who it says it is.
+- **Trunk:** A link that carries many VLANs between switches, firewalls and access points, with each frame tagged with its VLAN number (802.1Q).
+- **UDP:** A transport protocol that sends data without a connection or resends. Used for voice, video, DNS and DHCP.
+- **VLAN (virtual LAN):** A separate network that shares the same switches and cables, numbered from 1 to 4094.
+- **VLAN 1:** The default VLAN on almost every switch. Leave it unused, so unplanned devices do not mix with real traffic.
+- **VPC or VNet:** A private virtual network in a cloud platform, with its own subnets, routes and security groups.
+- **WAN (wide area network):** The connection out of the building, usually to the Internet or to other offices.
+- **WPA2 and WPA3:** Wi-Fi security standards. WPA3 resists offline password guessing far better. Personal mode uses one shared password; Enterprise gives each person their own login.
+- **Zero trust access (ZTNA):** Remote access that checks the user and device for each application, instead of putting them on the whole network.
