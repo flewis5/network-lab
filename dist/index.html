@@ -6753,7 +6753,7 @@ function hbMarkdown() {
 }
 const hbCell = (c, i, s) => { const v = loc(c); if (s && s.code === i) return `<code class="hbcode">${esc(v)}</code> <button class="linkb" data-a="copy" data-c="${esc(v)}" aria-label="Copy the command">${icon('copy')} Copy</button>`; return i === 0 ? '<b>' + esc(v) + '</b>' : /^https:\/\/[^\s]+$/.test(v) ? `<a href="${esc(v)}" target="_blank" rel="noopener">${esc(v)}</a>` : esc(v); };
 const hbTable = (s, rows) => `<div class="scroll"><table class="hbt"><thead><tr>${s.cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td data-l="${esc(s.cols[i])}">${hbCell(c, i, s)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-// Saving a file: inside the Claude artifact viewer the page asks for the downloads capability; opened on its own
+// Saving a file: inside a hosted viewer the page asks for the downloads capability; opened on its own
 // (GitHub Pages, a local file) it uses a normal download link. Where neither works, the Download button is hidden.
 const xTop = (() => { try { return window.self === window.top; } catch (e) { return false; } })();
 let xDLcap = null;
