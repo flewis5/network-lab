@@ -91,6 +91,8 @@ async def main():
         ok('eduroam' in txt and 'Core switch pair' in txt and 'ACL' in txt, 'university case study shows Wi-Fi, core and ACLs')
         await pg.screenshot(path=str(OUT / 'g_case.png'))
         await pg.click('[data-a="caseCopy"]'); await pg.wait_for_timeout(300)
+        # Where the browser blocks the clipboard, the lab shows the text to copy instead: close that box first
+        if await pg.locator('#modal:not([hidden])').count(): await pg.keyboard.press('Escape'); await pg.wait_for_timeout(150)
         await pg.click('[data-a="caseLoad"] >> nth=0'); await pg.wait_for_timeout(150); await confirm(pg)
         a = await pg.evaluate('window.__netlab.audit()')
         ok(a['score'] == 100 and a['crit'] == 0, f'university design audits at {a["score"]}')
