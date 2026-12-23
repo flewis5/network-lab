@@ -237,6 +237,8 @@ VIEWS.trouble = () => {
 // ---------- actions ----------
 let trbT = null;
 const trbSoon = () => { clearTimeout(trbT); trbT = setTimeout(render, 200); };
+// Copy buttons in the cases use the lab's copy action; labs that have none get this one.
+if (!ACT.copy) ACT.copy = el => copyText(el.dataset.c || '');
 Object.assign(ACT, {
   trOpen: el => { if (typeof vStop === 'function') vStop(); const c = XT.cases.find(x => x.id === el.dataset.c); if (!c) return; if (c.track !== trbScope()) XT.setScope(c.track); trbGoCase(c.id); go('trouble'); },
   trbScope: el => { XT.setScope(el.dataset.k); const I = trbS(); I.sel = ''; I.msg = null; render(); },

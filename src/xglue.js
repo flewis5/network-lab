@@ -12,7 +12,8 @@ const ON_CHANGE = [], ON_INPUT = [], ON_KEY = [];
 const CTRY = () => ({ key: 'uk', label: 'United Kingdom' });
 const loc = s => s;
 function go(tab) { UI.tab = tab; UI.pop = null; UI.menu = false; try { if (location.hash.slice(1) !== tab) history.replaceState(null, '', '#' + tab); } catch (e) { } render(); }
-['videos', 'handbook', 'trouble'].forEach(t => { AFTER[t] = () => { while (after.length) { try { after.shift()(); } catch (e) { console.error(e); } } }; });
+// After each of these tabs is drawn: run the add-ons' hooks, then keep their progress in this browser.
+['videos', 'handbook', 'trouble'].forEach(t => { AFTER[t] = () => { while (after.length) { try { after.shift()(); } catch (e) { console.error(e); } } save(); }; });
 
 Object.entries({
   globe: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',

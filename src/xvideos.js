@@ -80,7 +80,7 @@ function vidFix(t) {
 function vidExplain(x) {
   const B = [{ k: 'title', chap: 'Introduction', cap: loc(x.title) + '. ' + loc(x.desc), dur: 5 }];
   let last = ''; x.beats.forEach((b, i) => { const n = (b.h || b.s || [])[0]; const ch = n && x.nodes[n] ? x.nodes[n][2] : i === 0 ? 'The idea' : ''; const chap = ch && ch !== last ? ch : ''; if (chap) last = ch; B.push({ k: 'dia', chap: i === 0 ? (chap || 'The idea') : chap, i, cap: loc(b.c) }); });
-  B.push({ k: 'end', chap: 'Next', cap: x.mods && x.mods.length ? 'To go further, read the academy module, then try a mission on the same topic.' : 'Next, try a mission on the same topic.', try: { a: 'vMod', m: (x.mods || [])[0] || '' }, dur: 5 });
+  B.push({ k: 'end', chap: 'Next', cap: XV.explainEnd ? XV.explainEnd(x) : x.mods && x.mods.length ? 'To go further, read the academy module, then try a mission on the same topic.' : 'Next, try a mission on the same topic.', try: { a: 'vMod', m: (x.mods || [])[0] || '' }, dur: 5 });
   return B;
 }
 const VID_BEATS = {};
@@ -120,7 +120,7 @@ function vDrawWalk(b, v) {
 }
 function vSide(W, f) { const rv = W.review(f); return `<aside class="vs-side"><h4>${esc(W.ruleTitle || 'Checks')}</h4><ul>${rv.slice(0, 7).map(([n, ok]) => `<li class="${ok ? 'ok' : 'no'}">${esc(n)}</li>`).join('')}</ul></aside>`; }
 function vEndCard(b) {
-  const t = b.try || {}; const btn = t.a === 'vTry' ? `<button class="b primary" data-a="vTry" data-p="${esc(t.id)}">${icon('play')} Try it yourself</button>` : t.a === 'trOpen' ? `<button class="b primary" data-a="trOpen" data-c="${esc(t.c)}">${icon('play')} Open the case</button>` : t.a === 'vTicket' ? `<button class="b primary" data-a="vTicket" data-t="${esc(t.t)}">${icon('play')} Open the ticket</button>` : `<button class="b primary" data-a="vMod" data-m="${esc(t.m || '')}">${icon('academy')} ${t.m ? 'Read the module' : 'Open the academy'}</button>`;
+  const t = b.try || {}; const btn = t.a === 'vTry' ? `<button class="b primary" data-a="vTry" data-p="${esc(t.id)}">${icon('play')} Try it yourself</button>` : t.a === 'trOpen' ? `<button class="b primary" data-a="trOpen" data-c="${esc(t.c)}">${icon('play')} Open the case</button>` : t.a === 'vTicket' ? `<button class="b primary" data-a="vTicket" data-t="${esc(t.t)}">${icon('play')} Open the ticket</button>` : `<button class="b primary" data-a="vMod" data-m="${esc(t.m || '')}">${icon('academy')} ${XV.modLabel ? XV.modLabel(t.m) : t.m ? 'Read the module' : 'Open the academy'}</button>`;
   const nx = vNextId(); return `<div class="vs-card vs-end"><h2>Your turn</h2><p>${esc(b.cap)}</p><div class="row" style="justify-content:center">${btn}${nx ? `<button class="b" data-a="vPick" data-id="${nx}">Next video</button>` : ''}<button class="b ghost" data-a="vReplay">Watch again</button></div></div>`;
 }
 function vDrawFix(b, v) {
@@ -245,7 +245,7 @@ VIEWS.videos = () => {
   const scopeBar = XV.scopes ? `<div class="seg" role="group" aria-label="${esc(XV.scopeLabel || 'Show')}" style="margin-bottom:12px">${XV.scopes.map(([k, l]) => `<button class="${vScope() === k ? 'on' : ''}" data-a="vScope" data-k="${k}">${esc(l)}</button>`).join('')}</div>` : '';
   after.push(vBind);
   return `<div class="page xadd">
-    <div class="bhead"><div><h1>Video tutorials</h1><p class="sub">${all.length} videos that play right here${XV.scopes ? ' for ' + esc((XV.scopes.find(s => s[0] === vScope()) || ['', ''])[1]) : ''}: ${n('explain')} explainers, ${XV.walkText ? XV.walkText(n('walk')) : 'a walkthrough of ' + (n('walk') === 1 ? 'the console screen' : 'every one of the ' + n('walk') + ' console screens')}, and ${n('fix')} fix-it videos for the fault tickets${vidExtra.length ? ' and troubleshooting cases' : ''}. Each has chapters, captions, a transcript and an optional voice-over read by your device.</p></div><span class="pill info">${watched} of ${all.length} watched</span></div>
+    <div class="bhead"><div><h1>Video tutorials</h1><p class="sub">${all.length} videos that play right here${XV.scopes ? ' for ' + esc((XV.scopes.find(s => s[0] === vScope()) || ['', ''])[1]) : ''}: ${n('explain')} explainers, ${XV.walkText ? XV.walkText(n('walk')) : 'a walkthrough of ' + (n('walk') === 1 ? 'the console screen' : 'every one of the ' + n('walk') + ' console screens')}, and ${n('fix')} ${XV.fixText ? XV.fixText() : 'fix-it videos for the fault tickets' + (vidExtra.length ? ' and troubleshooting cases' : '')}. Each has chapters, captions, a transcript and an optional voice-over read by your device.</p></div><span class="pill info">${watched} of ${all.length} watched</span></div>
     ${scopeBar}
     <div class="vwrap">
       <div class="vplayer" id="vplayer">

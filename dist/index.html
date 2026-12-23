@@ -761,6 +761,8 @@ mark{background:#ffe48a;color:#111;border-radius:3px;padding:0 1px}
 .xadd .trb-kr{padding:9px 12px}
 .xadd .trb-sr.on,.xadd .trb-fr.on,.xadd .trb-kr.on{background:var(--infobg)}
 .xadd .linkb{background:none;border:0;padding:0;min-height:0;color:var(--brand2);cursor:pointer}
+:where(.xadd) pre{background:var(--bg3);border-radius:10px;padding:12px 14px;overflow-x:auto;font:13px/1.55 var(--mono);margin:8px 0;white-space:pre}
+:where(.xadd) code{font-family:var(--mono);overflow-wrap:anywhere}
 
 :root{--build-ref:"0772fdc835d9"}
 </style>
@@ -5800,7 +5802,8 @@ const ON_CHANGE = [], ON_INPUT = [], ON_KEY = [];
 const CTRY = () => ({ key: 'uk', label: 'United Kingdom' });
 const loc = s => s;
 function go(tab) { UI.tab = tab; UI.pop = null; UI.menu = false; try { if (location.hash.slice(1) !== tab) history.replaceState(null, '', '#' + tab); } catch (e) { } render(); }
-['videos', 'handbook', 'trouble'].forEach(t => { AFTER[t] = () => { while (after.length) { try { after.shift()(); } catch (e) { console.error(e); } } }; });
+// After each of these tabs is drawn: run the add-ons' hooks, then keep their progress in this browser.
+['videos', 'handbook', 'trouble'].forEach(t => { AFTER[t] = () => { while (after.length) { try { after.shift()(); } catch (e) { console.error(e); } } save(); }; });
 
 Object.entries({
   globe: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
@@ -6500,7 +6503,7 @@ function vidFix(t) {
 function vidExplain(x) {
   const B = [{ k: 'title', chap: 'Introduction', cap: loc(x.title) + '. ' + loc(x.desc), dur: 5 }];
   let last = ''; x.beats.forEach((b, i) => { const n = (b.h || b.s || [])[0]; const ch = n && x.nodes[n] ? x.nodes[n][2] : i === 0 ? 'The idea' : ''; const chap = ch && ch !== last ? ch : ''; if (chap) last = ch; B.push({ k: 'dia', chap: i === 0 ? (chap || 'The idea') : chap, i, cap: loc(b.c) }); });
-  B.push({ k: 'end', chap: 'Next', cap: x.mods && x.mods.length ? 'To go further, read the academy module, then try a mission on the same topic.' : 'Next, try a mission on the same topic.', try: { a: 'vMod', m: (x.mods || [])[0] || '' }, dur: 5 });
+  B.push({ k: 'end', chap: 'Next', cap: XV.explainEnd ? XV.explainEnd(x) : x.mods && x.mods.length ? 'To go further, read the academy module, then try a mission on the same topic.' : 'Next, try a mission on the same topic.', try: { a: 'vMod', m: (x.mods || [])[0] || '' }, dur: 5 });
   return B;
 }
 const VID_BEATS = {};
@@ -6540,7 +6543,7 @@ function vDrawWalk(b, v) {
 }
 function vSide(W, f) { const rv = W.review(f); return `<aside class="vs-side"><h4>${esc(W.ruleTitle || 'Checks')}</h4><ul>${rv.slice(0, 7).map(([n, ok]) => `<li class="${ok ? 'ok' : 'no'}">${esc(n)}</li>`).join('')}</ul></aside>`; }
 function vEndCard(b) {
-  const t = b.try || {}; const btn = t.a === 'vTry' ? `<button class="b primary" data-a="vTry" data-p="${esc(t.id)}">${icon('play')} Try it yourself</button>` : t.a === 'trOpen' ? `<button class="b primary" data-a="trOpen" data-c="${esc(t.c)}">${icon('play')} Open the case</button>` : t.a === 'vTicket' ? `<button class="b primary" data-a="vTicket" data-t="${esc(t.t)}">${icon('play')} Open the ticket</button>` : `<button class="b primary" data-a="vMod" data-m="${esc(t.m || '')}">${icon('academy')} ${t.m ? 'Read the module' : 'Open the academy'}</button>`;
+  const t = b.try || {}; const btn = t.a === 'vTry' ? `<button class="b primary" data-a="vTry" data-p="${esc(t.id)}">${icon('play')} Try it yourself</button>` : t.a === 'trOpen' ? `<button class="b primary" data-a="trOpen" data-c="${esc(t.c)}">${icon('play')} Open the case</button>` : t.a === 'vTicket' ? `<button class="b primary" data-a="vTicket" data-t="${esc(t.t)}">${icon('play')} Open the ticket</button>` : `<button class="b primary" data-a="vMod" data-m="${esc(t.m || '')}">${icon('academy')} ${XV.modLabel ? XV.modLabel(t.m) : t.m ? 'Read the module' : 'Open the academy'}</button>`;
   const nx = vNextId(); return `<div class="vs-card vs-end"><h2>Your turn</h2><p>${esc(b.cap)}</p><div class="row" style="justify-content:center">${btn}${nx ? `<button class="b" data-a="vPick" data-id="${nx}">Next video</button>` : ''}<button class="b ghost" data-a="vReplay">Watch again</button></div></div>`;
 }
 function vDrawFix(b, v) {
@@ -6665,7 +6668,7 @@ VIEWS.videos = () => {
   const scopeBar = XV.scopes ? `<div class="seg" role="group" aria-label="${esc(XV.scopeLabel || 'Show')}" style="margin-bottom:12px">${XV.scopes.map(([k, l]) => `<button class="${vScope() === k ? 'on' : ''}" data-a="vScope" data-k="${k}">${esc(l)}</button>`).join('')}</div>` : '';
   after.push(vBind);
   return `<div class="page xadd">
-    <div class="bhead"><div><h1>Video tutorials</h1><p class="sub">${all.length} videos that play right here${XV.scopes ? ' for ' + esc((XV.scopes.find(s => s[0] === vScope()) || ['', ''])[1]) : ''}: ${n('explain')} explainers, ${XV.walkText ? XV.walkText(n('walk')) : 'a walkthrough of ' + (n('walk') === 1 ? 'the console screen' : 'every one of the ' + n('walk') + ' console screens')}, and ${n('fix')} fix-it videos for the fault tickets${vidExtra.length ? ' and troubleshooting cases' : ''}. Each has chapters, captions, a transcript and an optional voice-over read by your device.</p></div><span class="pill info">${watched} of ${all.length} watched</span></div>
+    <div class="bhead"><div><h1>Video tutorials</h1><p class="sub">${all.length} videos that play right here${XV.scopes ? ' for ' + esc((XV.scopes.find(s => s[0] === vScope()) || ['', ''])[1]) : ''}: ${n('explain')} explainers, ${XV.walkText ? XV.walkText(n('walk')) : 'a walkthrough of ' + (n('walk') === 1 ? 'the console screen' : 'every one of the ' + n('walk') + ' console screens')}, and ${n('fix')} ${XV.fixText ? XV.fixText() : 'fix-it videos for the fault tickets' + (vidExtra.length ? ' and troubleshooting cases' : '')}. Each has chapters, captions, a transcript and an optional voice-over read by your device.</p></div><span class="pill info">${watched} of ${all.length} watched</span></div>
     ${scopeBar}
     <div class="vwrap">
       <div class="vplayer" id="vplayer">
@@ -7039,6 +7042,8 @@ VIEWS.trouble = () => {
 // ---------- actions ----------
 let trbT = null;
 const trbSoon = () => { clearTimeout(trbT); trbT = setTimeout(render, 200); };
+// Copy buttons in the cases use the lab's copy action; labs that have none get this one.
+if (!ACT.copy) ACT.copy = el => copyText(el.dataset.c || '');
 Object.assign(ACT, {
   trOpen: el => { if (typeof vStop === 'function') vStop(); const c = XT.cases.find(x => x.id === el.dataset.c); if (!c) return; if (c.track !== trbScope()) XT.setScope(c.track); trbGoCase(c.id); go('trouble'); },
   trbScope: el => { XT.setScope(el.dataset.k); const I = trbS(); I.sel = ''; I.msg = null; render(); },

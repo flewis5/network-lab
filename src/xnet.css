@@ -31,3 +31,5 @@
 .xadd .trb-kr{padding:9px 12px}
 .xadd .trb-sr.on,.xadd .trb-fr.on,.xadd .trb-kr.on{background:var(--infobg)}
 .xadd .linkb{background:none;border:0;padding:0;min-height:0;color:var(--brand2);cursor:pointer}
+:where(.xadd) pre{background:var(--bg3);border-radius:10px;padding:12px 14px;overflow-x:auto;font:13px/1.55 var(--mono);margin:8px 0;white-space:pre}
+:where(.xadd) code{font-family:var(--mono);overflow-wrap:anywhere}
