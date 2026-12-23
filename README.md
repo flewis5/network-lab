@@ -19,6 +19,9 @@ The lab is a network simulator, a beginner's guide, a networking course with int
 | **50 case studies** | The best network for each business, from micro to enterprise: a self-storage site, a café, a nursery, a fuel station, a care home, a theatre, a contact centre, a hospital, a school, a council and more. Each one explains why it is designed that way and how it should grow. |
 | **70 client missions** | 50 design missions from a client brief and 20 repair missions where a working network has been broken in realistic ways. 27 are Starter level. |
 | **A full simulator** | Topology canvas, VLANs and Wi-Fi, routing and VPNs, firewall rules with a policy matrix, a packet tracer, single points of failure and a bill of materials. |
+| **A troubleshooting lab** | Six real faults on a small business network: a full DHCP pool, a loop with spanning tree off, DNS pointing at a retired server, a meeting room access point on the wrong channel, a VPN black hole from a block-all-ICMP rule, and AirPrint lost when the printers moved VLAN. Read the firewall, DHCP, switch and Wi-Fi logs, the settings, the cabling and the command output, pin the evidence, name the cause, then choose the fixes and watch the network prove them. |
+| **Video tutorials** | Videos that play inside the page, with chapters, captions, a transcript and an optional voice-over read by your device: seven explainers (how a web page reaches you, addresses and DHCP, VLANs, Wi-Fi, firewall rules, routing and VPNs, troubleshooting from the bottom up), three walkthroughs of everyday set-up jobs, and a fix-it video for every fault-finding ticket and troubleshooting case. |
+| **A handbook** | A searchable reference: subnetting, the VLAN plan, ports, commands, Wi-Fi settings, firewall rule patterns, error messages, limits, playbooks and the jargon buster. One search also finds the matching tickets and cases. Copy it or download it as Markdown. |
 | **An academy** | Seven training modules with quizzes and eight fault-finding tickets. |
 | **Real kit** | 34 current models from Ubiquiti UniFi, SonicWall, Cisco Meraki, Fortinet and TP-Link Omada, plus vendor-neutral classes for large networks. |
 
@@ -120,6 +123,9 @@ src/
   docs.js         Markdown writers for the app's Copy buttons and the docs/ folder
   ui-*.js         the interface (ui-learn.js holds basics, interview prep and As you grow)
   style.css, shell.html
+  xvideos.js, xhandbook.js, xtrouble.js, xstyles.css   the shared engines for the videos, handbook and troubleshooting lab
+  xglue.js, xlab.js, xnet.css   connect them to this lab
+  xexplain.js, xwalks.js, xhb.js, xtrb.js, xcases.js   the videos, the handbook, the simulated network and the six cases
 scripts/          build, local server, browser test runner, README screenshots
 test/             engine tests (Node) and browser tests (Python and Playwright)
 dist/index.html   the built lab: one file, committed so it can be opened straight from a download

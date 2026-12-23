@@ -8,7 +8,7 @@ const vm = require('vm');
 
 const root = path.join(__dirname, '..');
 const src = f => fs.readFileSync(path.join(root, 'src', f), 'utf8');
-const JS = ['data.js', 'cases.js', 'guide-data.js', 'learn-data.js', 'growth-data.js', 'engine.js', 'docs.js', 'ui-core.js', 'ui-views.js', 'ui-guide.js', 'ui-learn.js', 'boot.js'];
+const JS = ['data.js', 'cases.js', 'guide-data.js', 'learn-data.js', 'growth-data.js', 'engine.js', 'docs.js', 'ui-core.js', 'ui-views.js', 'ui-guide.js', 'ui-learn.js', 'xglue.js', 'xexplain.js', 'xhb.js', 'xtrb.js', 'xcases.js', 'xwalks.js', 'xlab.js', 'xvideos.js', 'xhandbook.js', 'xtrouble.js', 'boot.js'];
 const ENGINE = ['data.js', 'cases.js', 'guide-data.js', 'learn-data.js', 'growth-data.js', 'engine.js', 'docs.js'];
 const check = process.argv.includes('--check');
 
@@ -35,7 +35,7 @@ function watermark(doc, w) {
 // ---------- the app ----------
 const js = JS.map(f => `// ---- ${f} ----\n${src(f)}`).join('\n');
 if (/<\/script/i.test(js)) throw new Error('A source file contains "</script", which would break the page.');
-const css = src('style.css');
+const css = ['style.css', 'xstyles.css', 'xnet.css'].map(src).join('\n');
 const html = watermark(src('shell.html').replace('/*CSS*/', () => css).replace('/*JS*/', () => js), wm);
 const dashes = (html.match(/[\u2013\u2014]/g) || []).length;
 if (dashes) throw new Error(`Found ${dashes} en or em dash(es): the house style uses colons and commas instead.`);

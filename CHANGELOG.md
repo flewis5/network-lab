@@ -2,6 +2,19 @@
 
 All notable changes to the Network Lab are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the version numbers follow [Semantic Versioning](https://semver.org/).
 
+## [2.2.0] - 2026-12-23
+
+### Added
+
+- A troubleshooting lab: six faults on a simulated small business network, with logs, settings, cabling, access and command output to investigate, a diagnosis and fixes that the network then proves.
+- Video tutorials that play in the page: seven explainers, three walkthroughs of everyday set-up jobs, and a fix-it video for every fault-finding ticket and troubleshooting case, with chapters, captions, a transcript and an optional voice-over.
+- A searchable handbook: subnetting, the VLAN plan, ports, commands, Wi-Fi settings, firewall rule patterns, error messages, limits, playbooks and the jargon buster, to copy or download as Markdown.
+- Three new cards on Start here for the troubleshooting lab, the videos and the handbook.
+
+### Changed
+
+- Two messages about saving and the team board no longer mention where the lab is hosted.
+
 ## [2.1.1] - 2026-12-02
 
 ### Added

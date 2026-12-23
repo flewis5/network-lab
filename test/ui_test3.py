@@ -29,7 +29,7 @@ async def main():
 
         # ---- first visit lands on Start here ----
         ok(await pg.get_attribute('#tab-start', 'aria-selected') == 'true', 'opens on Start here')
-        ok(await pg.locator('.pcard').count() == 6, 'six ways in: steps, planner, basics, growth, case studies, missions')
+        ok(await pg.locator('.pcard').count() == 9, 'nine ways in: steps, planner, basics, growth, case studies, missions, troubleshooting, videos, handbook')
         await pg.screenshot(path=str(OUT / 'g_start.png'))
 
         # ---- guide with the practice client ----

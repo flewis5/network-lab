@@ -2,7 +2,7 @@
 const mdCell = x => String(x == null ? '' : x).replace(/\|/g, '/').replace(/\n/g, ' ');
 const mdTable = (head, rows) => [`| ${head.map(mdCell).join(' | ')} |`, `| ${head.map(() => '---').join(' | ')} |`].concat(rows.map(r => `| ${r.map(mdCell).join(' | ')} |`)).join('\n');
 const SEC_LABEL = { open: 'Open (no password)', wpa2: 'WPA2-Personal', 'wpa2-3': 'WPA2/WPA3-Personal', wpa3: 'WPA3-Personal', ent2: 'WPA2-Enterprise (802.1X)', ent3: 'WPA3-Enterprise (802.1X)' };
-const TAB_LABEL = { start: 'Start here', brief: 'Missions', cases: 'Case studies', equipment: 'Kit', topology: 'Topology', vlans: 'VLANs & Wi-Fi', routing: 'Routing', firewall: 'Firewall', simulate: 'Simulate', review: 'Review', academy: 'Academy' };
+const TAB_LABEL = { start: 'Start here', brief: 'Missions', cases: 'Case studies', equipment: 'Kit', topology: 'Topology', vlans: 'VLANs & Wi-Fi', routing: 'Routing', firewall: 'Firewall', simulate: 'Simulate', review: 'Review', trouble: 'Troubleshooting', videos: 'Videos', handbook: 'Handbook', academy: 'Academy' };
 const slug = t => String(t).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 // A plain summary of a design state, shared by the case study view and its Markdown

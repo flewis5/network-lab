@@ -1,0 +1,33 @@
+/* Shared add-ons in the Network Lab: the generic classes the other labs define and this one does not */
+.xadd .b.sm{min-height:32px;padding:4px 10px;font-size:13.5px}
+.xadd .checks{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.xadd .checks li{position:relative;padding:7px 9px 7px 32px;border-radius:9px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.xadd .checks li::before{content:'';position:absolute;left:10px;top:11px;width:13px;height:13px;border-radius:50%;background:var(--ok)}
+.xadd .checks li.warn::before{background:var(--warn)}
+.xadd .codehead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.xadd .codehead b{font-size:13.5px}
+.xadd .log{list-style:none;margin:8px 0;padding:0;display:grid;gap:5px;font:13px/1.4 var(--mono)}
+.xadd .log li{display:flex;gap:8px}
+.xadd .log li::before{content:'\203A';color:var(--brand2)}
+.xadd .notes{margin:8px 0 0;padding-left:18px;display:grid;gap:5px;font-size:14px}
+.xadd .pdot{display:inline-block;width:10px;height:10px;border-radius:3px;flex:none;background:var(--brand)}
+/* The lab styles every button in a page; these put the add-ons' own buttons back the way they are drawn elsewhere */
+.xadd .vbtn{width:38px;height:38px;min-height:0;padding:0;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
+.xadd .vbtn[aria-pressed=true]{background:var(--infobg);border-color:var(--brand);color:var(--brand)}
+.xadd .vcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0;min-height:0}
+.xadd .vcard.on{border-color:var(--brand)}
+.xadd .vchip{border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--bg);min-height:0}
+.xadd .vchip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.xadd .vs-big{width:78px;height:78px;border-radius:50%;border:0;background:rgba(8,12,20,.72);color:#fff;padding:0;min-height:0}
+.xadd .trb-dl,.xadd .trb-ol{border:0;background:transparent;border-radius:0;padding:0 10px;min-height:20px}
+.xadd .trb-dl.on{background:var(--brand);color:#fff}
+.xadd .trb-ol.on{background:#2f6fe4;color:#fff}
+.xadd .trb-gr{border:0;border-bottom:1px solid var(--grid);background:transparent;border-radius:0;padding:4px 10px;min-height:0}
+.xadd .trb-gr.sev-e{background:var(--badbg);color:var(--bad)}
+.xadd .trb-gr.sev-w{background:var(--warnbg);color:var(--warn)}
+.xadd .trb-gr.on{background:var(--brand);color:#fff}
+.xadd .trb-sr,.xadd .trb-fr,.xadd .trb-kr{border:0;border-bottom:1px solid var(--grid);background:transparent;border-radius:0;min-height:0}
+.xadd .trb-sr,.xadd .trb-fr{padding:8px 12px}
+.xadd .trb-kr{padding:9px 12px}
+.xadd .trb-sr.on,.xadd .trb-fr.on,.xadd .trb-kr.on{background:var(--infobg)}
+.xadd .linkb{background:none;border:0;padding:0;min-height:0;color:var(--brand2);cursor:pointer}

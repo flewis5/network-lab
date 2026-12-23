@@ -8,7 +8,7 @@ const REDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: red
 const LSK = { lab: 'nl824.lab.v1', prog: 'nl824.prog.v1', designs: 'nl824.designs.v1', ui: 'nl824.ui.v1' };
 const lsGet = k => { try { const t = localStorage.getItem(k); return t ? JSON.parse(t) : null; } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
-const TABS = [['start', 'Start here'], ['brief', 'Missions'], ['cases', 'Case studies'], ['equipment', 'Kit'], ['topology', 'Topology'], ['vlans', 'VLANs & Wi-Fi'], ['routing', 'Routing'], ['firewall', 'Firewall'], ['simulate', 'Simulate'], ['review', 'Review'], ['academy', 'Academy']];
+const TABS = [['start', 'Start here'], ['brief', 'Missions'], ['cases', 'Case studies'], ['equipment', 'Kit'], ['topology', 'Topology'], ['vlans', 'VLANs & Wi-Fi'], ['routing', 'Routing'], ['firewall', 'Firewall'], ['simulate', 'Simulate'], ['review', 'Review'], ['trouble', 'Troubleshooting'], ['videos', 'Videos'], ['handbook', 'Handbook'], ['academy', 'Academy']];
 
 let S = null;
 const freshProgress = () => ({ modules: {}, missions: {}, challenges: {}, guide: { active: false, step: 'discover', done: {}, flags: {} }, plan: null, learn: {}, iv: {} });
@@ -166,7 +166,7 @@ async function removeDesign(id) {
   if (Cloud.ready) { try { await Cloud.db.doc(`data/users/${Cloud.uid}/${id}`).delete(); } catch (e) { /* ignore */ } }
   lsSet(LSK.designs, (lsGet(LSK.designs) || []).filter(r => r.id !== id));
 }
-// Outside Claude (GitHub Pages or a local file) the browser can save files directly.
+// Outside the hosted app (GitHub Pages or a local file) the browser can save files directly.
 function localDownloads() {
   return { async save({ filename, data }) {
     const type = /\.json$/.test(filename) ? 'application/json' : /\.svg$/.test(filename) ? 'image/svg+xml' : /\.html?$/.test(filename) ? 'text/html' : /\.csv$/.test(filename) ? 'text/csv' : 'text/plain';
@@ -508,6 +508,7 @@ function bindEvents() {
   document.addEventListener('change', e => { CHANGING = true; try { onChange(e); } finally { CHANGING = false; } });
   function onChange(e) {
     const el = e.target;
+    if (ON_CHANGE.some(f => f(el, e))) return;
     if (el.dataset.b) {
       const t = el.dataset.ty; let val = el.type === 'checkbox' ? el.checked : el.value;
       if (t === 'num') { val = parseFloat(val); if (!isFinite(val)) { render(); return; } if (el.min !== '' && val < +el.min) val = +el.min; if (el.max !== '' && val > +el.max) val = +el.max; }
@@ -518,7 +519,7 @@ function bindEvents() {
     }
     if (el.dataset.c && CHG[el.dataset.c]) CHG[el.dataset.c](el, e);
   }
-  document.addEventListener('input', e => { const el = e.target; if (el.dataset.i && INP[el.dataset.i]) INP[el.dataset.i](el, e); });
+  document.addEventListener('input', e => { const el = e.target; if (ON_INPUT.some(f => f(el, e))) return; if (el.dataset.i && INP[el.dataset.i]) INP[el.dataset.i](el, e); });
   document.addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('#topo')) canvasDown(e); });
   window.addEventListener('pointermove', canvasMove);
   window.addEventListener('pointerup', canvasUp);
@@ -537,6 +538,7 @@ function bindEvents() {
     const svg = $('#topo'); addFromPalette(type, toWorld(svg, e.clientX, e.clientY));
   });
   document.addEventListener('keydown', e => {
+    if (ON_KEY.some(f => f(e))) return;
     const tag = (e.target.tagName || '').toLowerCase(); const typing = ['input', 'textarea', 'select'].includes(tag) || e.target.isContentEditable;
     if (e.key === 'Escape') { if (UI.modal) { closeModal(); return; } if (UI.pop) { UI.pop = null; render(); return; } if (UI.cableFrom || UI.tool === 'cable') { UI.cableFrom = null; UI.tool = 'select'; render(); return; } if (UI.menu) { UI.menu = false; renderTop(); return; } }
     if (typing) return;

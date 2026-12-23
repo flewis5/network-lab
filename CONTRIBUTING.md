@@ -42,6 +42,9 @@ This guide is for the 8/24 Elite team: how to change the lab, add missions and c
 | `src/docs.js` | Writes the Markdown versions of the guide, basics, interview questions, growth advice, security risks, case studies, missions and glossary |
 | `src/ui-core.js`, `src/ui-views.js`, `src/ui-guide.js`, `src/ui-learn.js` | The interface (`ui-learn.js` holds Networking basics, Interview prep and As you grow) |
 | `src/style.css`, `src/shell.html` | Styles and the page shell |
+| `src/xvideos.js`, `src/xhandbook.js`, `src/xtrouble.js`, `src/xstyles.css` | The video player, handbook and troubleshooting lab shared by the 8/24 Elite labs. Change them in every lab at once |
+| `src/xglue.js`, `src/xlab.js`, `src/xnet.css` | Connect the shared add-ons to this lab, which keeps their progress in the browser apart from the design |
+| `src/xexplain.js`, `src/xwalks.js`, `src/xhb.js`, `src/xtrb.js`, `src/xcases.js` | Explainer and walkthrough videos, the handbook, the simulated network and the troubleshooting cases, with the write-ups for the fault-finding tickets' videos |
 | `scripts/build.js` | Joins everything into `dist/index.html` and writes `docs/` |
 | `test/` | Engine tests (Node) and browser tests (Python and Playwright) |
 

@@ -32,8 +32,8 @@ async def main():
         pg.on('console', lambda m: errs.append(f'console {m.text}') if m.type == 'error' and 'fonts.g' not in m.text and 'ERR_' not in m.text else None)
         await pg.goto(URL); await pg.wait_for_timeout(700)
 
-        # ---- Start here offers six ways in, including basics and growth ----
-        ok(await pg.locator('.pcard').count() == 6, 'six cards on Start here')
+        # ---- Start here offers nine ways in, including basics, growth and the troubleshooting lab ----
+        ok(await pg.locator('.pcard').count() == 9, 'nine cards on Start here')
         ok(await pg.locator('.gnav button').count() == 7, 'seven Start here sections')
 
         # ---- Networking basics ----
